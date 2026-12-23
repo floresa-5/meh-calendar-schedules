@@ -11,9 +11,8 @@
   .team{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .team h2{margin:0 0 10px;font-size:1.15rem}
   .btns{display:flex;flex-wrap:wrap;gap:8px}
-  .btn{flex:1 1 140px;text-align:center;padding:10px;border-radius:8px;text-decoration:none;color:#fff;font-weight:600;font-size:1rem;font-family:inherit;border:0;cursor:pointer}
+  a.btn{flex:1 1 140px;text-align:center;padding:10px;border-radius:8px;text-decoration:none;color:#fff;font-weight:600}
   .ios{background:#111}.google{background:#1a73e8}.outlook{background:#0f6cbd}.file{background:#6b7280}
-  .file.copied{background:#15803d}
   .help{font-size:.9rem;color:#444;background:#fff;border-radius:10px;padding:12px 14px}
 </style>
 </head>
@@ -23,10 +22,10 @@
 <p class="sub">Instructions are at the bottom of the page. For additional help, reach out to Alan Flores (flores.a.5@pg.com)</p>
 <div id="teams"></div>
 <div class="help">
-  <b>iPhone:</b> tap <i>iPhone / Apple</i> → <i>Subscribe</i>.<br>
+  <b>iPhone:</b> For iPhone users who use Apple Calendar, tap <i>Apple Calendar</i> → <i>Subscribe</i>.<br>
   <b>Android / Google:</b> tap <i>Google Calendar</i> → <i>Add</i>. It may take a few minutes to sync to your phone. In the Google Calendar app, make sure the calendar is turned on under Settings.<br>
   <b>Outlook:</b> tap <i>Outlook</i> and sign in → <i>Import</i>/<i>Subscribe</i>.<br>
-  <b>Anything else:</b> tap <i>Copy Raw Link</i>, then paste it into your calendar app as an internet calendar ("subscribe by URL").
+  <b>Anything else:</b> copy the <i>Link for any other Calendar</i> and add it as an internet calendar ("subscribe by URL").
 </div>
 <script>
   // ===== EDIT THIS ONE LINE =====
@@ -46,35 +45,8 @@
         <a class="btn ios" href="${webcal}">Apple Calendar</a>
         <a class="btn google" href="${google}" target="_blank" rel="noopener">Google Calendar</a>
         <a class="btn outlook" href="${outlook}" target="_blank" rel="noopener">Outlook</a>
-        <button type="button" class="btn file" data-link="${https}">Copy Raw Link</button>
+        <a class="btn file" href="${https}">Link for any other Calendar</a>
       </div></div>`);
-  });
-
-  function fallbackCopy(text){
-    const ta = document.createElement("textarea");
-    ta.value = text; ta.setAttribute("readonly","");
-    ta.style.position = "absolute"; ta.style.left = "-9999px";
-    document.body.appendChild(ta); ta.select();
-    let ok = false;
-    try { ok = document.execCommand("copy"); } catch(e) {}
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  box.addEventListener("click", async e => {
-    const btn = e.target.closest("button.file");
-    if (!btn) return;
-    const link = btn.dataset.link;
-    let ok = false;
-    try { await navigator.clipboard.writeText(link); ok = true; }
-    catch(err) { ok = fallbackCopy(link); }
-    if (ok) {
-      btn.textContent = "✓ Copied!";
-      btn.classList.add("copied");
-      setTimeout(() => { btn.textContent = "Copy Raw Link"; btn.classList.remove("copied"); }, 2000);
-    } else {
-      window.prompt("Copy this link:", link);
-    }
   });
 </script>
 </body>
