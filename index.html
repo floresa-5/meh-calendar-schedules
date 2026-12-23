@@ -18,6 +18,7 @@
   a.btn{flex:1 1 140px;text-align:center;padding:10px;border-radius:8px;text-decoration:none;color:#fff;font-weight:600}
   .ios{background:#111}.google{background:#1a73e8}.outlook{background:#0f6cbd}.file{background:#6b7280}
   .help{font-size:.9rem;color:#444;background:#fff;border-radius:10px;padding:12px 14px}
+  .req{color:#dc2626;font-weight:700}
 </style>
 </head>
 <body>
@@ -28,7 +29,8 @@
 <div class="help">
   <b>iPhone:</b> tap <i>iPhone / Apple</i> → <i>Subscribe</i>.<br>
   <b>Android / Google:</b> tap <i>Google Calendar</i> → <i>Add</i>. It may take a few minutes to sync to your phone. In the Google Calendar app, make sure the calendar is turned on under Settings.<br>
-  <b>Outlook:</b> tap <i>Outlook</i> and sign in → <i>Import</i>/<i>Subscribe</i>.<br>
+  <b>Outlook <span class="req">*</span>:</b> tap <i>Outlook</i> and sign in → <i>Import</i>/<i>Subscribe</i>.<br>
+  <span class="req">*</span> <b>Computer only.</b> To download the calendar for Outlook, open this link on a computer, then click <i>Outlook</i>. It will sync to your Outlook calendar if you are signed in to the same account.<br>
   <b>Anything else:</b> copy the <i>Link for any other Calendar</i> and add it as an internet calendar ("subscribe by URL").
 </div>
 <script>
@@ -53,7 +55,7 @@
         <div class="btns">
           <a class="btn ios" href="${webcal}">Apple Calendar</a>
           <a class="btn google" href="${google}" target="_blank" rel="noopener">Google Calendar</a>
-          <a class="btn outlook" href="${outlook}" target="_blank" rel="noopener">Outlook</a>
+          <a class="btn outlook" href="${outlook}" target="_blank" rel="noopener">Outlook <span class="req" style="color:#fca5a5">*</span></a>
           <a class="btn file" href="${https}">Link for any other Calendar</a>
         </div>
       </div>`);
