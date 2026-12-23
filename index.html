@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-2-3 Shift Schedule Calendars</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;max-width:640px;margin:0 auto;padding:16px;background:#f5f6f8;color:#222}
+  h1{font-size:1.4rem;margin:.2em 0}
+  p.sub{color:#555;margin-top:0}
+  .team{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .team h2{margin:0 0 10px;font-size:1.15rem}
+  .btns{display:flex;flex-wrap:wrap;gap:8px}
+  a.btn{flex:1 1 140px;text-align:center;padding:10px;border-radius:8px;text-decoration:none;color:#fff;font-weight:600}
+  .ios{background:#111}.google{background:#1a73e8}.outlook{background:#0f6cbd}.file{background:#6b7280}
+  .help{font-size:.9rem;color:#444;background:#fff;border-radius:10px;padding:12px 14px}
+</style>
+</head>
+<body>
+<h1>2-2-3 Shift Schedule</h1>
+<p class="sub">Pick your team, then tap the button for your phone or calendar app.</p>
+<div id="teams"></div>
+<div class="help">
+  <b>iPhone:</b> tap <i>iPhone / Apple</i> → <i>Subscribe</i>.<br>
+  <b>Android / Google:</b> tap <i>Google Calendar</i> → <i>Add</i>. It may take a few minutes to sync to your phone. In the Google Calendar app, make sure the calendar is turned on under Settings.<br>
+  <b>Outlook:</b> tap <i>Outlook</i> and sign in → <i>Import</i>/<i>Subscribe</i>.<br>
+  <b>Anything else:</b> copy the <i>Calendar link</i> and add it as an internet calendar ("subscribe by URL").
+</div>
+<script>
+  // ===== EDIT THIS ONE LINE =====
+  const BASE = "https://YOUR-USERNAME.github.io/shift-schedule/";
+  // ==============================
+  const teams = ["A","B","C","D"];
+  const host = BASE.replace(/^https?:\/\//,"");
+  const box = document.getElementById("teams");
+  teams.forEach(t => {
+    const file = `${t}-Team_2-2-3_Shift_Schedule.ics`;
+    const https = BASE + file, webcal = "webcal://" + host + file;
+    const name = encodeURIComponent(`${t}-Team Shift Schedule`);
+    const google = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal);
+    const outlook = "https://outlook.office.com/calendar/0/addfromweb?url=" + encodeURIComponent(https) + "&name=" + name;
+    box.insertAdjacentHTML("beforeend", `
+      <div class="team"><h2>${t}-Team</h2><div class="btns">
+        <a class="btn ios" href="${webcal}">iPhone / Apple</a>
+        <a class="btn google" href="${google}" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="btn outlook" href="${outlook}" target="_blank" rel="noopener">Outlook</a>
+        <a class="btn file" href="${https}">Calendar link</a>
+      </div></div>`);
+  });
+</script>
+</body>
+</html>
